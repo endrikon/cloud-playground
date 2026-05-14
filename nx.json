@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "targetDefaults": {
+    "init": {
+      "cache": true,
+      "inputs": [
+        "terraformFiles",
+        "^terraformFiles"
+      ],
+      "dependsOn": [
+        {
+          "target": "init",
+          "projects": "dependencies"
+        }
+      ]
+    },
+    "deploy": {
+      "cache": true,
+      "parallel": false,
+      "inputs": [
+        "terraformFiles",
+        "^terraformFiles"
+      ],
+      "dependsOn": [
+        "init",
+        {
+          "target": "deploy",
+          "projects": "dependencies",
+          "params": "forward"
+        }
+      ]
+    }
+  },
+  "namedInputs": {
+    "terraformFiles": [
+      "{projectRoot}/**/*.tf",
+      "{projectRoot}/**/*.tfvars",
+      "{projectRoot}/.terraform.lock.hcl",
+      "{projectRoot}/project.json",
+      "{workspaceRoot}/package.json"
+    ]
+  },
+  "projects": {
+    "s3-project": "terraform/apps/s3-project",
+    "ec2-project": "terraform/apps/ec2-project"
+  },
+  "analytics": false
+}

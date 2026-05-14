@@ -1,0 +1,19 @@
+{
+  "name": "ec2-project",
+  "root": "terraform/apps/ec2-project",
+  "implicitDependencies": ["s3-project"],
+  "targets": {
+    "init": {
+      "command": "terraform init",
+      "options": {
+        "cwd": "terraform/apps/ec2-project"
+      }
+    },
+    "deploy": {
+      "command": "terraform apply --auto-approve",
+      "options": {
+        "cwd": "terraform/apps/ec2-project"
+      }
+    }
+  }
+}

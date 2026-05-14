@@ -1,0 +1,11 @@
+{
+  "name": "terraform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "terraform/apps/*"
+  ],
+  "devDependencies": {
+    "nx": "^22.6.3"
+  }
+}
