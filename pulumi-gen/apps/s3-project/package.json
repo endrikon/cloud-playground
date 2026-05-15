@@ -1,0 +1,11 @@
+{
+	"name": "s3-project",
+	"devDependencies": {
+		"@types/node": "^18"
+	},
+	"dependencies": {
+		"typescript": "^4.0.0",
+		"@pulumi/pulumi": "^3.0.0",
+		"@pulumi/aws": "6.83.3"
+	}
+}

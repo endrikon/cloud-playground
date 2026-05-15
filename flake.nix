@@ -41,6 +41,9 @@
             terraform
 
             nodejs
+
+            (pulumi.withPackages
+              (p: with p; [pulumi-nodejs]))
           ];
 
           languages.python = {
