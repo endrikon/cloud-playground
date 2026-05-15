@@ -1,0 +1,15 @@
+name: ec2-project-bottom-up
+runtime: nodejs
+config:
+  aws:accessKey:
+    value: mock
+  aws:region:
+    value: eu-central-1
+  aws:secretKey:
+    value: mock
+  aws:skipCredentialsValidation:
+    value: true
+  aws:skipMetadataApiCheck:
+    value: true
+  aws:skipRequestingAccountId:
+    value: true
