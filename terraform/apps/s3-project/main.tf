@@ -25,10 +25,10 @@ provider "aws" {
   }
 }
 
-resource "aws_s3_bucket" "global_files" {
-  bucket = "global-files"
+module "s3-project" {
+  source = "./modules"
 }
 
 output "bucket_arn" {
-  value = aws_s3_bucket.global_files.arn
+  value = module.s3-project.bucket_arn
 }
