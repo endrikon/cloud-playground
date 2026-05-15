@@ -18,3 +18,5 @@ const global_files = new aws.s3.BucketV2(
     protect: true,
   },
 );
+
+export const bucketArn = global_files.arn;

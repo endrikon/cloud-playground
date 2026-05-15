@@ -1,25 +1,52 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as aws from "@pulumi/aws";
+import { PolicyDocument } from "@pulumi/aws/iam";
+
+const stack = pulumi.getStack();
+
+const s3Stack = new pulumi.StackReference(`organization/s3-project/${stack}`);
+const bucketArn: pulumi.Output<string> = s3Stack.requireOutput(
+  "bucketArn",
+) as pulumi.Output<string>;
+
+const policy: PolicyDocument = {
+  Statement: [
+    {
+      Action: ["s3:GetObject", "s3:ListBucket"],
+      Effect: "Allow",
+      Resource: [bucketArn, bucketArn.apply((arn) => `${arn}/*`)],
+    },
+  ],
+  Version: "2012-10-17",
+};
 
 const s3_read_policy = new aws.iam.Policy(
   "s3_read_policy",
   {
     name: "my-app-s3-read-policy",
-    policy:
-      '{"Statement":[{"Action":["s3:GetObject","s3:ListBucket"],"Effect":"Allow","Resource":["arn:aws:s3:::global-files","arn:aws:s3:::global-files/*"]}],"Version":"2012-10-17"}',
+    policy,
   },
   {
     protect: true,
   },
 );
+
+const assumeRolePolicyDocument: PolicyDocument = {
+  Statement: [
+    {
+      Action: "sts:AssumeRole",
+      Effect: "Allow",
+      Principal: { Service: "amazonaws.com" },
+    },
+  ],
+  Version: "2012-10-17",
+};
+
 const ec2_role = new aws.iam.Role(
   "ec2_role",
   {
-    assumeRolePolicy:
-      '{"Statement":[{"Action":"sts:AssumeRole","Effect":"Allow","Principal":{"Service":"amazonaws.com"}}],"Version":"2012-10-17"}',
-    managedPolicyArns: [
-      "arn:aws:iam::000000000000:policy/my-app-s3-read-policy",
-    ],
+    assumeRolePolicy: assumeRolePolicyDocument,
+    managedPolicyArns: [s3_read_policy.arn],
     name: "my-app-ec2-role",
   },
   {
@@ -29,7 +56,7 @@ const ec2_role = new aws.iam.Role(
 const role_attach = new aws.iam.RolePolicyAttachment(
   "role_attach",
   {
-    policyArn: "arn:aws:iam::000000000000:policy/my-app-s3-read-policy",
+    policyArn: s3_read_policy.arn,
     role: "my-app-ec2-role",
   },
   {
